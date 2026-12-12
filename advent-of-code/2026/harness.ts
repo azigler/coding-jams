@@ -399,6 +399,11 @@ class AOCClient {
           return dayHtml.includes(pattern as string)
         })
 
+        // Explicit completion messages take precedence (Day 12 keeps a replay form with name="answer")
+        if (part1Complete && part2Complete) {
+          return { part1: true, part2: true }
+        }
+
         // Also check: if there's no answer form, both parts are likely complete
         // If there's only one answer form, part 1 is complete
         const hasAnswerForm = dayHtml.includes('name="answer"')
